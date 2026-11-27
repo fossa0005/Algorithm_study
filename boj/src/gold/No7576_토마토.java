@@ -32,7 +32,7 @@ public class No7576_토마토 {
 		
 		//익은 토마토 하나 -> 상하좌우 익힘 처리, 큐에 넣음 -> 반복
 		while(! queue.isEmpty()) {
-			int[] curr = queue.poll();
+			int[] curr = queue.pop();
 			int cr = curr[0];
 			int cc = curr[1];
 			int depth = curr[2];
