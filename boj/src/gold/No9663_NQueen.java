@@ -39,11 +39,11 @@ public class No9663_NQueen {
 			if(visitedCol[c]) continue;
 			if(checkX(r, c) == false) continue;
 			
-					visitedCol[c] = true;
-					arr[r][c] =1;
-					dfs(r + 1);
-					visitedCol[c] = false;
-					arr[r][c] = 0;
+				visitedCol[c] = true;
+				arr[r][c] =1;
+				dfs(r + 1);
+				visitedCol[c] = false;
+				arr[r][c] = 0;
 			
 		}
 	}
