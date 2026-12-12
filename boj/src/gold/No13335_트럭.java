@@ -10,7 +10,7 @@ public class No13335_트럭 {
 	static int currW; //현재하중
 	static int	sec;
 	static ArrayDeque<Integer> weights; //값: 무게 
-	static ArrayDeque<int[]> onBridge; // [남은 체류시간, 무게]
+	static ArrayDeque<Truck> onBridge; // [남은 거리, 무게]
 	
 	public static void main(String[] args) {
 		Scanner sc = new Scanner(System.in);
@@ -18,6 +18,8 @@ public class No13335_트럭 {
 		N = sc.nextInt();
 		W = sc.nextInt();
 		L = sc.nextInt();
+		weights = new ArrayDeque<Integer>();
+		onBridge = new ArrayDeque<Truck>();
 		
 		for(int n=0; n<N; n++) {
 			weights.add(sc.nextInt());
@@ -25,33 +27,64 @@ public class No13335_트럭 {
 		
 		currW = 0;
 		sec = 0;
-		int weight = weights.poll();
-		onBridge.add(new int[]{0, W});
+		
 		
 		while(true) {
-			if(onBridge.isEmpty()) break;
 			
-			int[] headTruck = onBridge.peek();
-			
-			if(headTruck[0] == 0) {
-				onBridge.poll();
+			//하중 되면 새 트럭 올림
+			if(! weights.isEmpty()) {
+				if(currW + weights.peek() <= L) {
+					int weight = weights.poll();
+					currW += weight;
+					onBridge.add(new Truck(weight, W));
+				}
 			}
 			
-			if(currW <= L) {
-				weight = weights.poll();
-				currW += weight;
-				onBridge.add(new int[] {2, weight});
+			//1초 지남
+			for(Truck truck : onBridge) {
+				truck.toEnd--; 
+				
+				//끝까지온 트럭 무게 제외
+				if(truck.toEnd == 0) {
+					currW -= truck.weight;
+				}
+				
+				//다내려간 트럭 제거
+				if(truck.toEnd == -1) {
+					onBridge.poll();
+				}
 			}
 			
-			for(int[] truck : onBridge) {
-				truck[0] = truck[0] -1;
-			}
-	
 			sec++;
+			/*
+			System.out.println(onBridge);
+			System.out.println("하중:" + currW);
+			System.out.println("-----------");
+			*/
+			
+			if(onBridge.isEmpty()) break;
 		}
+		
+		System.out.println(sec);
 			
 	}
+
+}
+
+
+
+class Truck {
+	int weight; //무게
+	int toEnd; //남은 거리
 	
-	
+	public Truck(int weight, int timeLeft) {
+		this.weight = weight;
+		this.toEnd = timeLeft;
+	}
+
+	@Override
+	public String toString() {
+		return "Truck [weight=" + weight + ", toEnd=" + toEnd + "]";
+	}
 
 }
